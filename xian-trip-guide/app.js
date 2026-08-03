@@ -7,7 +7,7 @@
   const SCENIC_NOTES = SHARED.scenicNotes || {};
   const RESEARCH_DATE = SHARED.researchDate || '2026-07-14';
   const ITINERARY_UPDATED_AT = SHARED.itineraryUpdatedAt || RESEARCH_DATE;
-  const VALID_PRIMARY = new Set(['overview', 'itinerary', 'prep']);
+  const VALID_PRIMARY = new Set(['itinerary', 'prep']);
   const VALID_DAY_PANEL = new Set(['route', 'meals']);
   const VALID_PREP = new Set(['weather', 'checklist', 'shopping', 'reservations', 'budget', 'sources']);
   const PLAN_ALIASES = Object.freeze({});
@@ -193,7 +193,7 @@
     if (parts[0] !== 'plan') return { view: 'routes' };
     const plan = planById(parts[1]);
     if (!plan) return { view: 'routes' };
-    const primary = VALID_PRIMARY.has(parts[2]) ? parts[2] : 'overview';
+    const primary = VALID_PRIMARY.has(parts[2]) ? parts[2] : 'itinerary';
     const state = { view: 'plan', plan, primary };
     if (primary === 'itinerary') {
       state.day = plan.days.find(day => day.id === parts[3]) || preferredDay(plan);
@@ -223,7 +223,7 @@
       <div class="plan-grid">
         ${PLANS.map(plan => {
           const complete = isPlanComplete(plan);
-          const target = `#plan/${escapeHTML(plan.id)}/overview`;
+          const target = `#plan/${escapeHTML(plan.id)}/itinerary/${escapeHTML(preferredDay(plan).id)}/route`;
           return `
           <a class="plan-card${complete ? ' is-complete' : ''}" href="${target}" data-nav="${target}">
             <div class="plan-card-top">
@@ -274,13 +274,12 @@
 
     const defaultDay = preferredDay(plan);
     const primaryItems = [
-      ['overview', '总览'],
       ['itinerary', '每日行程'],
       ['prep', '行前准备']
     ];
     const prepDefault = prepDefaultForPlan(plan);
     els.primaryNav.innerHTML = primaryItems.map(([key, label]) => `
-      <button type="button" class="${key === 'itinerary' ? 'is-itinerary' : key === 'overview' ? 'is-overview' : 'is-prep'}" data-nav="${planRoot(plan)}/${key}${key === 'itinerary' ? `/${defaultDay.id}/route` : key === 'prep' ? `/${prepDefault}` : ''}" ${primary === key ? 'aria-current="page"' : ''}>${label}</button>`).join('');
+      <button type="button" class="${key === 'itinerary' ? 'is-itinerary' : 'is-prep'}" data-nav="${planRoot(plan)}/${key}${key === 'itinerary' ? `/${defaultDay.id}/route` : `/${prepDefault}`}" ${primary === key ? 'aria-current="page"' : ''}>${label}</button>`).join('');
 
     if (primary === 'itinerary') {
       storageSet(lastDayKey(plan), state.day.id);
