@@ -417,6 +417,7 @@
               <div class="action-row">${stop.navigable === false ? '' : navigationButton(stop)}${stop.reserve ? `<a class="text-action" target="_blank" rel="noopener" href="${escapeHTML(stop.reserve)}">官方/预约</a>` : ''}</div>
             </div>
           </article>`).join('')}</div>
+          ${renderMealSchedule(day)}
           ${(day.alternatives || []).length ? `<section class="editorial-grid"><div class="section-label">ALTERNATIVE</div><div class="section-copy"><h3>当天备选</h3><p>${day.alternatives.map(item => escapeHTML(item)).join(' · ')}</p></div></section>` : ''}`
       : renderMeals(plan, day, header, drive);
   }
@@ -450,6 +451,20 @@
         </article>`;
       }).join('')}</div>
       <p class="prep-summary">餐厅信息调研于 ${escapeHTML(meals[0]?.researchedAt || RESEARCH_DATE)}。营业时间、排队和临时闭店变化快，出发前请在点评或高德再次确认。</p>`;
+  }
+
+  function renderMealSchedule(day) {
+    const meals = (day.mealRefs || []).map(mealById).filter(Boolean);
+    if (!meals.length) return '';
+    return `<section class="daily-meal-schedule">
+      <div class="daily-meal-head"><span class="section-label">MEALS</span><div><h3>当天餐食安排</h3><p>餐食按路线顺序配置；正式接待餐建议提前确认座位，备选项用于排队或返程时间变化时切换。</p></div></div>
+      <div class="daily-meal-list">${meals.map((meal, index) => `<article class="daily-meal-row">
+        <span class="daily-meal-index">${String(index + 1).padStart(2, '0')}</span>
+        <div><strong>${escapeHTML(meal.mealType)}</strong><h4>${escapeHTML(meal.name)}</h4><span>${escapeHTML(meal.area)}</span></div>
+        <p><b>推荐：</b>${escapeHTML(meal.dishes)}</p>
+        <p class="daily-meal-note">${escapeHTML(meal.verdict || meal.caveat || '')}</p>
+      </article>`).join('')}</div>
+    </section>`;
   }
 
   function checklistForPlan(plan) {
