@@ -8,7 +8,7 @@
   const RESEARCH_DATE = SHARED.researchDate || '2026-07-14';
   const ITINERARY_UPDATED_AT = SHARED.itineraryUpdatedAt || RESEARCH_DATE;
   const VALID_PRIMARY = new Set(['itinerary', 'prep']);
-  const VALID_DAY_PANEL = new Set(['route', 'meals']);
+  const VALID_DAY_PANEL = new Set(['route']);
   const VALID_PREP = new Set(['weather', 'checklist', 'shopping', 'reservations', 'budget', 'sources']);
   const PLAN_ALIASES = Object.freeze({});
   const WEATHER_CACHE_MS = 30 * 60 * 1000;
@@ -284,8 +284,7 @@
     if (primary === 'itinerary') {
       storageSet(lastDayKey(plan), state.day.id);
       els.secondaryNav.hidden = false;
-      els.secondaryNav.innerHTML = ['route', 'meals'].map(key => `
-        <button type="button" data-nav="${planRoot(plan)}/itinerary/${state.day.id}/${key}" aria-pressed="${state.dayPanel === key}">${key === 'route' ? '行程' : '餐食'}</button>`).join('');
+      els.secondaryNav.innerHTML = `<button type="button" data-nav="${planRoot(plan)}/itinerary/${state.day.id}/route" aria-pressed="true">行程</button>`;
       els.dayNav.hidden = false;
       els.dayNav.innerHTML = plan.days.map(day => `
         <button type="button" class="day-nav-button" data-nav="${planRoot(plan)}/itinerary/${day.id}/${state.dayPanel}" aria-label="${escapeHTML(`${dayNavLabel(day)} ${day.title}`)}" ${state.day.id === day.id ? 'aria-current="date"' : ''}><span class="day-nav-label">${escapeHTML(day.label)}</span>${day.dateShort ? `<span class="day-nav-date">${escapeHTML(day.dateShort)}</span>` : ''}</button>`).join('');

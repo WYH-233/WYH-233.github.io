@@ -110,7 +110,7 @@
     ],
     days: [
       {
-        id: 'd9', label: 'D1', date: '8月9日 · 周日', dateISO: '2026-08-09', title: '抵达西安 · 泡馍与古城夜景', subtitle: '抵达日轻量安排，不塞博物馆', route: '西安北站 → 钟楼商圈 → 钟楼 → 大雁塔 → 大唐不夜城', drive: '市内约1–2小时机动，视拥堵调整', routeMode: 'local', mealRefs: ['d9a', 'd9b', 'd9c'],
+        id: 'd9', label: '8月9日', date: '8月9日 · 周日', dateISO: '2026-08-09', title: '抵达西安 · 泡馍与古城夜景', subtitle: '抵达日轻量安排，不塞博物馆', route: '西安北站 → 钟楼商圈 → 钟楼 → 大雁塔 → 大唐不夜城', drive: '市内约1–2小时机动，视拥堵调整', routeMode: 'local', mealRefs: ['d9a', 'd9b', 'd9c'],
         weather: { name: '西安', lat: 34.26, lng: 108.95, decision: '高温湿热并可能有雷雨；午后先休息，夜游带伞。' },
         routeStops: [
           point('d9-s1', '西安北站', 34.3762, 108.9468, 'start', '13:30', '一行四人抵达西安北站。', '携带行李，优先打车前往酒店寄存。'),
@@ -126,7 +126,7 @@
         alternatives: ['大雁塔南广场拥挤：改为大悦城观景平台看塔', '晚到或疲劳：只保留钟楼外景和酒店附近晚餐']
       },
       {
-        id: 'd10', label: 'D2', date: '8月10日 · 周一', dateISO: '2026-08-10', title: '兵马俑 · 华清宫 · 《长恨歌》', subtitle: '预约锚点日，包车往返临潼', route: '酒店 → 兵马俑 → 华清宫 → 《长恨歌》 → 酒店', drive: '包车约11–13小时，含等候与返程', routeMode: 'drive', mealRefs: ['d10a', 'd10b', 'd10c'],
+        id: 'd10', label: '8月10日', date: '8月10日 · 周一', dateISO: '2026-08-10', title: '兵马俑 · 华清宫 · 《长恨歌》', subtitle: '预约锚点日，包车往返临潼', route: '酒店 → 兵马俑 → 华清宫 → 《长恨歌》 → 酒店', drive: '包车约11–13小时，含等候与返程', routeMode: 'drive', mealRefs: ['d10a', 'd10b', 'd10c'],
         weather: { name: '临潼', lat: 34.37, lng: 109.21, decision: '约22–33℃，可能有雷雨；上午户外遮阳，演出前准备轻便雨具。' },
         routeStops: [
           point('d10-s1', '西安钟楼永宁里亚朵酒店', 34.2497, 108.9439, 'start', '08:45', '包车出发。', '提前把水、雨具和防晒用品放入车内。', { navigable: false, driveVia: true }),
@@ -142,7 +142,7 @@
         alternatives: ['雷雨影响户外：缩短华清宫园林，保留演出', '兵马俑排队过长：优先一号坑和三号坑，放弃二次绕行']
       },
       {
-        id: 'd11', label: 'D3', date: '8月11日 · 周二', dateISO: '2026-08-11', title: '陕西历史博物馆 · 法门寺', subtitle: '上午室内，下午西行', route: '酒店 → 陕西历史博物馆 → 小寨午餐 → 法门寺 → 酒店', drive: '包车约7–9小时，博物馆步行与路上休息并行', routeMode: 'drive', mealRefs: ['d11a', 'd11b', 'd11c'],
+        id: 'd11', label: '8月11日', date: '8月11日 · 周二', dateISO: '2026-08-11', title: '陕西历史博物馆 · 法门寺', subtitle: '上午室内，下午西行', route: '酒店 → 陕西历史博物馆 → 小寨午餐 → 法门寺 → 酒店', drive: '包车约7–9小时，博物馆步行与路上休息并行', routeMode: 'drive', mealRefs: ['d11a', 'd11b', 'd11c'],
         weather: { name: '西安—扶风', lat: 34.38, lng: 108.42, decision: '约23–33℃，可能有分散雷雨；博物馆先行，法门寺减少暴晒时段。' },
         routeStops: [
           point('d11-s1', '西安钟楼永宁里亚朵酒店', 34.2497, 108.9439, 'start', '08:30', '早餐后出发。', '把身份证件和预约信息放在随身包中。', { navigable: false, driveVia: true }),
@@ -157,7 +157,7 @@
         alternatives: ['雷雨或高温：法门寺只看室内核心展陈', '博物馆预约失败：上午改西安博物院＋小雁塔，下午仍去法门寺']
       },
       {
-        id: 'd12', label: 'D4', date: '8月12日 · 周三', dateISO: '2026-08-12', title: '乾陵 · 返回西安或衔接返程', subtitle: '只去乾陵，保留返程缓冲', route: '酒店 → 乾陵 → 乾县午餐 → 酒店 / 返程', drive: '包车约7–9小时，按返程车次提前结束', routeMode: 'drive', mealRefs: ['d12a', 'd12b', 'd12c'],
+        id: 'd12', label: '8月12日', date: '8月12日 · 周三', dateISO: '2026-08-12', title: '乾陵 · 返回西安或衔接返程', subtitle: '只去乾陵，保留返程缓冲', route: '酒店 → 乾陵 → 乾县午餐 → 酒店 / 返程', drive: '包车约7–9小时，按返程车次提前结束', routeMode: 'drive', mealRefs: ['d12a', 'd12b', 'd12c'],
         weather: { name: '乾县', lat: 34.58, lng: 108.23, decision: '约23–31℃，多云；上午看户外神道，准备帽子和饮水。' },
         routeStops: [
           point('d12-s1', '西安钟楼永宁里亚朵酒店', 34.2497, 108.9439, 'start', '08:30', '早餐后包车出发。', '若当天返程，行李提前寄存或放入车辆。', { navigable: false, driveVia: true }),
