@@ -80,11 +80,7 @@
     return [range, `${plan.meta.days}天`, '已完成'].filter(Boolean).join(' · ');
   }
   function preferredDay(plan) {
-    const today = localTodayISO();
-    const todayDay = (plan.days || []).find(day => day.dateISO === today);
-    if (todayDay) return todayDay;
-    const storedId = storageGet(lastDayKey(plan));
-    return (plan.days || []).find(day => day.id === storedId) || plan.days[0];
+    return (plan.days || [])[0];
   }
   function prepDefaultForPlan(plan) {
     if (isPlanComplete(plan)) return 'sources';
