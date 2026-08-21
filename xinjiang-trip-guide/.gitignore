@@ -1,0 +1,5 @@
+config.local.js
+.env
+.env.*
+.dev.vars
+.dev.vars.*
