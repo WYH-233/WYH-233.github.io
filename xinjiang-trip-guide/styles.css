@@ -284,6 +284,10 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .scenic-facts { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin-top: 15px; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
 .scenic-facts span { min-width: 0; padding: 10px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--ink-soft); font-size: 12px; }
 .scenic-facts b { display: block; margin-bottom: 4px; color: var(--ink-faint); font-weight: 500; letter-spacing: .08em; }
+.scenic-access { display: grid; grid-template-columns: 1.15fr 1fr 1fr; margin-top: 15px; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.scenic-access span { min-width: 0; padding: 10px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--ink-soft); font-size: 12px; line-height: 1.55; }
+.scenic-access b { display: block; margin-bottom: 4px; color: var(--ink-faint); font-weight: 500; letter-spacing: .08em; }
+.scenic-actions { margin-top: 13px; }
 .stop-card .scenic-condition { margin-top: 13px; color: var(--ink-soft); font-size: 13px; }
 .scenic-condition strong { color: var(--vermilion); }
 .scenic-notes { display: grid; gap: 8px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
@@ -505,6 +509,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   .stop-card h3 { font-size: 19px; }
   .scenic-brief { margin-left: -4px; margin-right: -4px; padding: 14px; }
   .scenic-facts { grid-template-columns: 1fr; }
+  .scenic-access { grid-template-columns: 1fr; }
   .scenic-notes-head { display: block; }
   .scenic-notes-head span { display: block; margin-top: 4px; }
   .scenic-note { grid-template-columns: auto minmax(0,1fr); }

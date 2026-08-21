@@ -44,12 +44,12 @@
   };
 
   const scenic = {
-    tianchi: { title: '雪山湖泊与高山森林', summary: '天山天池是国庆北疆环线的开场名片，秋季湖色、雪山和林线层次明显。', features: ['雪山湖泊', '高山针叶林', '湖畔观景台'], best: '上午至午后', stay: '2–3小时', condition: '国庆客流较大；风雨或低云时不追求登高，按景区开放和换乘安排调整。', noteSearch: '天山天池 国庆 秋色 实况 机位' },
-    keketuohai: { title: '额尔齐斯河峡谷与金色白桦林', summary: '可可托海将峡谷、河流、花岗岩地貌和秋色森林集中在一处，是国庆很适合的秋景段。', features: ['额尔齐斯河', '神钟山', '白桦林', '峡谷地貌'], best: '上午至下午', stay: '4–5小时', condition: '景区内步行和换乘时间较长，穿防滑鞋；不要在临水和崖边冒险拍照。', noteSearch: '可可托海 国庆 秋色 实况 神钟山' },
-    wucaitan: { title: '额尔齐斯河岸的彩色雅丹', summary: '五彩滩以河流、彩色丘陵和夕阳反差见长，适合做布尔津途中的日落停留。', features: ['彩色丘陵', '额尔齐斯河', '落日剪影'], best: '日落前1–2小时', stay: '1.5–2小时', condition: '风大、无遮阴；只在栈道和观景台拍摄，不越过护栏。', noteSearch: '五彩滩 国庆 日落 实况 机位' },
-    kanas: { title: '湖泊、三湾与阿尔泰彩林', summary: '喀纳斯是本线路的主景，秋季看湖色、雪山、白桦林和晨雾的组合。', features: ['喀纳斯湖', '神仙湾晨雾', '月亮湾', '卧龙湾', '观鱼台'], best: '三湾清晨；湖区午后', stay: '1–2天', condition: '旺季私家车通常停在换乘中心，进入核心区域按景区交通；天气、客流和末班车优先于拍摄计划。', noteSearch: '喀纳斯 国庆 秋色 实况 三湾 观鱼台' },
-    hemus: { title: '图瓦村落与禾木河晨雾', summary: '禾木的核心价值是木屋村落、河谷、白桦林和清晨炊烟，住一晚比当天往返更值得。', features: ['图瓦木屋', '禾木河', '观景台', '晨雾炊烟'], best: '清晨和日落前', stay: '1天1夜', condition: '村内道路和停车按当日管理；不要把车停在消防通道、草地或未施划区域。', noteSearch: '禾木 国庆 晨雾 秋色 实况 观景台' },
-    devil: { title: '风蚀雅丹与荒漠日落', summary: '世界魔鬼城提供与北疆森林完全不同的荒漠地貌，下午到日落时光影最有层次。', features: ['雅丹地貌', '荒漠风蚀', '观光车', '日落光影'], best: '下午至日落', stay: '2–3小时', condition: '风大、日晒强；乘坐景区交通并遵守边界，不站入道路或地质遗迹保护区。', noteSearch: '乌尔禾魔鬼城 国庆 日落 实况' }
+    tianchi: { title: '雪山湖泊与高山森林', summary: '天山天池是国庆北疆环线的开场名片，秋季湖色、雪山和林线层次明显。', features: ['雪山湖泊', '高山针叶林', '湖畔观景台'], best: '上午至午后', stay: '2–3小时', address: '昌吉州阜康市天山天池景区', ticket: '成人参考 ¥95 + 区间车 ¥60；实名预约', hours: '旺季参考 08:00–19:00；停止售检票时间以预约页为准', condition: '国庆客流较大；风雨或低云时不追求登高，按景区开放和换乘安排调整。', officialUrl: 'https://www.xjtstc.com/', officialLabel: '天池官网', noteSearch: '天山天池 国庆 秋色 实况 机位' },
+    keketuohai: { title: '额尔齐斯河峡谷与金色白桦林', summary: '可可托海将峡谷、河流、花岗岩地貌和秋色森林集中在一处，是国庆很适合的秋景段。', features: ['额尔齐斯河', '神钟山', '白桦林', '峡谷地貌'], best: '上午至下午', stay: '4–5小时', address: '阿勒泰地区富蕴县可可托海镇', ticket: '成人参考 ¥116；学生、老人票以官网票务页为准', hours: '官网当前工作时间 09:00–18:00；实际入园和区间车以当天公告为准', condition: '景区内步行和换乘时间较长，穿防滑鞋；不要在临水和崖边冒险拍照。', officialUrl: 'https://www.keketuohai.com.cn/', officialLabel: '可可托海官网', noteSearch: '可可托海 国庆 秋色 实况 神钟山' },
+    wucaitan: { title: '额尔齐斯河岸的彩色雅丹', summary: '五彩滩以河流、彩色丘陵和夕阳反差见长，适合做布尔津途中的日落停留。', features: ['彩色丘陵', '额尔齐斯河', '落日剪影'], best: '日落前1–2小时', stay: '1.5–2小时', address: '阿勒泰地区布尔津县额尔齐斯河北岸', ticket: '成人参考 ¥45；优惠与套票以现场/购票页为准', hours: '参考 09:00–21:30；日落前入园，末班车以现场为准', condition: '风大、无遮阴；只在栈道和观景台拍摄，不越过护栏。', noteSearch: '五彩滩 国庆 日落 实况 机位' },
+    kanas: { title: '湖泊、三湾与阿尔泰彩林', summary: '喀纳斯是本线路的主景，秋季看湖色、雪山、白桦林和晨雾的组合。', features: ['喀纳斯湖', '神仙湾晨雾', '月亮湾', '卧龙湾', '观鱼台'], best: '三湾清晨；湖区午后', stay: '1–2天', address: '阿勒泰地区布尔津县喀纳斯景区，贾登峪换乘中心进入', ticket: '成人一日进参考 ¥230（门票160 + 一进区间车70）；二日进/全域票另计', hours: '夏季参考 08:00–20:00；村内公交和观鱼台以预约页为准', condition: '旺季私家车通常停在换乘中心，进入核心区域按景区交通；天气、客流和末班车优先于拍摄计划。', officialUrl: 'https://www.kns.gov.cn/', officialLabel: '喀纳斯官网', noteSearch: '喀纳斯 国庆 秋色 实况 三湾 观鱼台' },
+    hemus: { title: '图瓦村落与禾木河晨雾', summary: '禾木的核心价值是木屋村落、河谷、白桦林和清晨炊烟，住一晚比当天往返更值得。', features: ['图瓦木屋', '禾木河', '观景台', '晨雾炊烟'], best: '清晨和日落前', stay: '1天1夜', address: '阿勒泰地区布尔津县禾木哈纳斯蒙古民族乡禾木村', ticket: '成人参考 ¥75（门票50 + 往返区间车约25）；票型可能变化', hours: '旺季参考 08:00–20:00；部分票务页显示至22:00，以官方预约页为准', condition: '村内道路和停车按当日管理；不要把车停在消防通道、草地或未施划区域。', officialUrl: 'https://www.kns.gov.cn/', officialLabel: '喀纳斯/禾木官网', noteSearch: '禾木 国庆 晨雾 秋色 实况 观景台' },
+    devil: { title: '风蚀雅丹与荒漠日落', summary: '世界魔鬼城提供与北疆森林完全不同的荒漠地貌，下午到日落时光影最有层次。', features: ['雅丹地貌', '荒漠风蚀', '观光车', '日落光影'], best: '下午至日落', stay: '2–3小时', address: '克拉玛依市乌尔禾区龙脊路200号', ticket: '成人参考 ¥62（门票42 + 区间车20）；优惠票另计', hours: '参考开放 08:30–20:30；政府公告售票 09:30–19:30', condition: '风大、日晒强；乘坐景区交通并遵守边界，不站入道路或地质遗迹保护区。', officialUrl: 'https://www.weh.gov.cn/weh/ggwhfw/202408/223dfbf05da447a686c4c26b8e9e53a.shtml', officialLabel: '乌尔禾区政府公告', noteSearch: '乌尔禾魔鬼城 国庆 日落 实况' }
   };
 
   const CHECKLIST = [
@@ -83,7 +83,10 @@
     devil: { title: '乌尔禾区政府：世界魔鬼城票务公告', note: '魔鬼城开放和售票时间需以景区最新公告为准；国庆前再次确认。', url: 'https://www.weh.gov.cn/weh/ggwhfw/202408/223dfbf05da447a686c4c26b8e9e53a.shtml' },
     devil2026: { title: '乌尔禾区政府：2026年全域文旅政策', note: '提供2026年乌尔禾景区与住宿活动信息，具体优惠和适用人群需现场或官方渠道复核。', url: 'https://www.weh.gov.cn/weh/zxft/202606/b635f68fb5064ba597e58ca7d644e1ab.shtml' },
     weather: { title: 'Open-Meteo天气服务', note: '页面可在出发前刷新沿途天气；长期日期显示为不可用时，应参考气候基线并等待进入预报窗口。', url: 'https://open-meteo.com/en/docs' },
-    duku: { title: '新疆交通部门：独库公路季节性通行', note: '独库公路受降雪、结冰和施工管理影响，不作为本次国庆环线的刚性通道。', url: 'https://www.xjyl.gov.cn/xjylz/c110928/202510/b939d224bdf84126881930439f58bfdc.shtml' }
+    duku: { title: '新疆交通部门：独库公路季节性通行', note: '独库公路受降雪、结冰和施工管理影响，不作为本次国庆环线的刚性通道。', url: 'https://www.xjyl.gov.cn/xjylz/c110928/202510/b939d224bdf84126881930439f58bfdc.shtml' },
+    tianchi: { title: '天山天池官网与预约入口', note: '成人门票、区间车和预约规则以天池官网及其官方预约渠道为准。页面中的金额是2026年8月公开信息快照，国庆前需复核。', url: 'https://www.xjtstc.com/' },
+    keketuohai: { title: '可可托海景区官网票务', note: '官网当前展示成人票参考价和景区咨询入口；国庆开放时段、区间车和优惠票以当天票务页为准。', url: 'https://www.keketuohai.com.cn/' },
+    amap: { title: '高德地图 JS API 2.0 安全配置', note: '高德 JS API 需要自行申请 Web 端 Key 与安全密钥；公开部署建议使用域名限制和代理，不在仓库提交真实密钥。', url: 'https://lbs.amap.com/api/javascript-api-v2/guide/abc/jscode' }
   };
 
   const plan = {
@@ -195,7 +198,7 @@
       { name: '餐饮', amount: '约5000–7000元', basis: '4人8天，景区与县城餐饮价格不同。' },
       { name: '门票与区间交通', amount: '约2000–3500元', basis: '按最终官方票价、优惠资格和景区交通核算。' }
     ], total: '约2.6万–4.3万元/4人，不含往返新疆机票', totalNote: '国庆房价、租车、门票和景区交通以最终订单和官方公告为准。', note: '这是决策预算，不是固定报价。' },
-    sourceIds: ['holiday', 'traffic', 's21', 'autumn', 'kanas', 'devil', 'devil2026', 'weather', 'duku']
+    sourceIds: ['holiday', 'traffic', 's21', 'autumn', 'kanas', 'devil', 'devil2026', 'weather', 'duku', 'tianchi', 'keketuohai', 'amap']
   };
 
   window.TRIP_SHARED = Object.freeze({ researchDate: RESEARCH_DATE, itineraryUpdatedAt: UPDATED_AT, meals: MEALS, scenicNotes: {}, checklist: CHECKLIST, sources: SOURCES, commonSourceIds: [] });

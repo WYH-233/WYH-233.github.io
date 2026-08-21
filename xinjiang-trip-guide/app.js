@@ -374,6 +374,14 @@
     return `<button class="text-action primary" type="button" data-open-nav="${escapeHTML(key)}">${escapeHTML(label)}</button>`;
   }
 
+  function amapLocationUrl(item) {
+    const keyword = `${item.city ? `${item.city} ` : ''}${item.name}`;
+    if (item.locationPrecision === 'area' || item.navigable === false) {
+      return `https://uri.amap.com/search?keyword=${encodeURIComponent(keyword)}&view=map&callnative=1&src=trip-guide-studio`;
+    }
+    return `https://uri.amap.com/marker?position=${item.lng},${item.lat}&name=${encodeURIComponent(item.name)}&coordinate=wgs84&callnative=1&src=trip-guide-studio`;
+  }
+
   function renderScenicBrief(stop) {
     const scenic = stop.scenic;
     if (!scenic) return '';
@@ -383,12 +391,19 @@
       scenic.stay ? `<span><b>停留</b>${escapeHTML(scenic.stay)}</span>` : '',
       scenic.best ? `<span><b>更好看</b>${escapeHTML(scenic.best)}</span>` : ''
     ].filter(Boolean).join('');
+    const access = [
+      scenic.address ? `<span><b>位置</b>${escapeHTML(scenic.address)}</span>` : '',
+      scenic.ticket ? `<span><b>门票</b>${escapeHTML(scenic.ticket)}</span>` : '',
+      scenic.hours ? `<span><b>开放</b>${escapeHTML(scenic.hours)}</span>` : ''
+    ].filter(Boolean).join('');
     return `<section class="scenic-brief" aria-label="${escapeHTML(stop.name)}景观说明">
       <h4>${escapeHTML(scenic.title || '这里特别在哪里')}</h4>
       <p class="scenic-summary">${escapeHTML(scenic.summary)}</p>
       ${(scenic.features || []).length ? `<div class="scenic-features">${scenic.features.map(item => `<span>${escapeHTML(item)}</span>`).join('')}</div>` : ''}
       ${facts ? `<div class="scenic-facts">${facts}</div>` : ''}
+      ${access ? `<div class="scenic-access">${access}</div>` : ''}
       ${scenic.condition ? `<p class="scenic-condition"><strong>现场判断：</strong>${escapeHTML(scenic.condition)}</p>` : ''}
+      <div class="action-row scenic-actions"><a class="text-action primary" href="${escapeHTML(amapLocationUrl(stop))}" target="_blank" rel="noopener">高德地图</a>${scenic.officialUrl ? `<a class="text-action" href="${escapeHTML(scenic.officialUrl)}" target="_blank" rel="noopener">${escapeHTML(scenic.officialLabel || '票务/开放信息')}</a>` : ''}</div>
       ${notes.length ? `<div class="scenic-notes"><div class="scenic-notes-head"><strong>小红书实景参考</strong><span>只看地貌与近期体验，不代替官方开放信息</span></div>${notes.map(note => `
         <a class="scenic-note" href="${escapeHTML(note.url)}" target="_blank" rel="noopener noreferrer">
           <span class="scenic-note-platform">小红书</span>
@@ -514,7 +529,7 @@
             <article class="packing-card"><span class="packing-quantity">${escapeHTML(item.quantity)}</span><h4>${escapeHTML(item.name)}</h4><p>${escapeHTML(item.note)}</p></article>`).join('')}</div>
         </section>`).join('')}</div>
       <section class="shopping-board">
-        <div class="shopping-heading"><div><h3>8人2车采购清单</h3></div><p>建议指定1名总采购负责人、每车1名物资员，并以负责人设备的勾选为准；清单内容会随网页更新，但勾选状态不会自动同步给其他队友。</p></div>
+        <div class="shopping-heading"><div><h3>4人1车采购清单</h3></div><p>建议指定1名总采购负责人，并以负责人设备的勾选为准；清单内容会随网页更新，但勾选状态不会自动同步给其他队友。</p></div>
         <div class="check-progress" id="shopping-progress" role="progressbar" aria-label="采购清单完成进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent}" aria-valuetext="${done}/${items.length} 已完成"><div class="progress-track"><div class="progress-bar" id="shopping-progress-bar" style="--progress:${percent / 100}"></div></div><span class="progress-value" id="shopping-progress-value">${percent}%</span></div>
         ${groups.map(group => `<section class="check-group"><h3>${escapeHTML(group.title)}</h3>${group.note ? `<p class="group-note">${escapeHTML(group.note)}</p>` : ''}<div class="check-list">${(group.items || []).map(item => `
           <label class="check-item shopping-item"><input type="checkbox" data-shopping-id="${escapeHTML(item.id)}" ${state[item.id] ? 'checked' : ''}><span class="shopping-copy"><span class="shopping-title"><strong>${escapeHTML(item.name)}</strong>${item.priority ? `<em>${escapeHTML(item.priority)}</em>` : ''}</span><span class="shopping-quantity-line">${escapeHTML(item.quantity)}</span>${item.note ? `<small>${escapeHTML(item.note)}</small>` : ''}</span></label>`).join('')}</div></section>`).join('')}
@@ -882,7 +897,7 @@
       const loading = /正在|准备|规划中/.test(text);
       els.mapStatus.dataset.tone = warning ? 'warning' : loading ? 'loading' : 'ready';
     }
-    function initLeaflet(container, statusText = '备用底图 · 路线为直线示意；配置高德后显示实际道路') {
+    function initLeaflet(container, statusText = '备用底图 · 点击景点卡片“高德地图”打开导航；配置自有 Key 后可切换官方底图') {
       if (!window.L) return false;
       container.innerHTML = '';
       backend = 'leaflet';
