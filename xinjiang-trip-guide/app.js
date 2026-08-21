@@ -404,11 +404,11 @@
       ${access ? `<div class="scenic-access">${access}</div>` : ''}
       ${scenic.condition ? `<p class="scenic-condition"><strong>现场判断：</strong>${escapeHTML(scenic.condition)}</p>` : ''}
       <div class="action-row scenic-actions"><a class="text-action primary" href="${escapeHTML(amapLocationUrl(stop))}" target="_blank" rel="noopener">高德地图</a>${scenic.officialUrl ? `<a class="text-action" href="${escapeHTML(scenic.officialUrl)}" target="_blank" rel="noopener">${escapeHTML(scenic.officialLabel || '票务/开放信息')}</a>` : ''}</div>
-      ${notes.length ? `<div class="scenic-notes"><div class="scenic-notes-head"><strong>小红书实景参考</strong><span>只看地貌与近期体验，不代替官方开放信息</span></div>${notes.map(note => `
+      ${notes.length ? `<div class="scenic-notes"><div class="scenic-notes-head"><strong>小红书实景笔记 / 检索</strong><span>笔记看构图，检索看近期实况；都不代替官方开放信息</span></div>${notes.map(note => `
         <a class="scenic-note" href="${escapeHTML(note.url)}" target="_blank" rel="noopener noreferrer">
-          <span class="scenic-note-platform">小红书</span>
+          <span class="scenic-note-platform">${note.kind === 'search' ? '小红书\n搜索' : '小红书\n笔记'}</span>
           <span class="scenic-note-copy"><strong>${escapeHTML(note.title)}</strong><small>${escapeHTML([note.author, note.publishedAt ? `发布 ${note.publishedAt}` : '', note.researchedAt ? `调研 ${note.researchedAt}` : ''].filter(Boolean).join(' · '))}</small><em>${escapeHTML(note.showcase || '')}</em></span>
-          <span class="scenic-note-arrow" aria-hidden="true">↗</span>
+          <span class="scenic-note-arrow" aria-hidden="true">${note.kind === 'search' ? '搜索' : '↗'}</span>
         </a>`).join('')}</div>` : scenic.noteSearch ? `<div class="notice"><strong>小红书实景笔记待补</strong>建议搜索：${escapeHTML(scenic.noteSearch)}。找到近期、具体且可核对的代表笔记后，再写入直达链接。</div>` : ''}
     </section>`;
   }
@@ -784,7 +784,7 @@
     const scenicNotes = scenicNoteIds.map(id => SCENIC_NOTES[id]).filter(Boolean);
     els.viewContent.innerHTML = `${contentHead('RESEARCH NOTES', '资料来源', '官方信息定规则；大众点评看餐厅硬信号；小红书只补近期体验和避坑。', '资料')}
       <div class="source-list">${sources.map((source,index) => `<article class="source-row"><span class="source-index">${String(index + 1).padStart(2,'0')}</span><div><h3>${escapeHTML(source.title)}</h3><p>${escapeHTML(source.note)}</p></div><a href="${escapeHTML(source.url)}" target="_blank" rel="noopener">查看来源</a></article>`).join('')}</div>
-      ${scenicNotes.length ? `<section class="source-group"><h2>沿途景观实拍笔记</h2><p>这些链接用于提前感受地貌、判断季节与拍摄视角；票务、开放和道路状态仍以官方临行信息为准。</p><div class="source-list">${scenicNotes.map((note,index) => `<article class="source-row"><span class="source-index">${String(index + 1).padStart(2,'0')}</span><div><h3>${escapeHTML(note.title)}</h3><p>${escapeHTML(note.showcase || '')}${note.author ? ` · ${escapeHTML(note.author)}` : ''}${note.publishedAt ? ` · 发布 ${escapeHTML(note.publishedAt)}` : ''}${note.researchedAt ? ` · 调研 ${escapeHTML(note.researchedAt)}` : ''}</p></div><a href="${escapeHTML(note.url)}" target="_blank" rel="noopener noreferrer">看实拍</a></article>`).join('')}</div></section>` : ''}`;
+      ${scenicNotes.length ? `<section class="source-group"><h2>沿途景观实拍笔记与检索</h2><p>这些链接用于提前感受地貌、判断季节与拍摄视角；票务、开放和道路状态仍以官方临行信息为准。检索入口会随小红书当天内容更新。</p><div class="source-list">${scenicNotes.map((note,index) => `<article class="source-row"><span class="source-index">${String(index + 1).padStart(2,'0')}</span><div><h3>${escapeHTML(note.title)}</h3><p>${escapeHTML(note.showcase || '')}${note.author ? ` · ${escapeHTML(note.author)}` : ''}${note.publishedAt ? ` · 发布 ${escapeHTML(note.publishedAt)}` : ''}${note.researchedAt ? ` · 调研 ${escapeHTML(note.researchedAt)}` : ''}</p></div><a href="${escapeHTML(note.url)}" target="_blank" rel="noopener noreferrer">${note.kind === 'search' ? '打开搜索' : '看实拍'}</a></article>`).join('')}</div></section>` : ''}`;
   }
 
   function updateChecklistProgress(plan) {
