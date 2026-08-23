@@ -9,25 +9,11 @@
   <link rel="preconnect" href="https://unpkg.com" crossorigin>
   <link rel="preconnect" href="https://webapi.amap.com" crossorigin>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="styles.css?v=20260823-2">
+  <link rel="stylesheet" href="styles.css?v=20260823-3">
   <script src="amap-config.js"></script>
-  <script>
-    (function loadAmap() {
-      var config = window.TRIP_MAP_CONFIG || {};
-      if (!config.amapKey) return;
-      if (config.amapServiceHost) {
-        window._AMapSecurityConfig = { serviceHost: config.amapServiceHost };
-      } else if (config.amapSecurityJsCode) {
-        window._AMapSecurityConfig = { securityJsCode: config.amapSecurityJsCode };
-      } else {
-        return;
-      }
-      document.write('<script src="https://webapi.amap.com/maps?v=2.0&key=' + encodeURIComponent(config.amapKey) + '"><\/script>');
-    }());
-  </script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script defer src="plans.js?v=20260823-2"></script>
-  <script defer src="app.js?v=20260823-2"></script>
+  <script defer src="plans.js?v=20260823-3"></script>
+  <script defer src="app.js?v=20260823-3"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">跳到主要内容</a>

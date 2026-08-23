@@ -1,0 +1,5 @@
+cloudflare/amap-proxy/node_modules/
+cloudflare/amap-proxy/.wrangler/
+cloudflare/amap-proxy/.dev.vars*
+cloudflare/amap-proxy/.env*
+cloudflare/amap-proxy/.amap-secrets.local

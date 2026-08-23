@@ -1235,7 +1235,42 @@
     window.addEventListener('resize',() => MapManager.resize());
   }
 
-  function init() {
+  async function prepareAmapRuntime() {
+    const current = window.TRIP_MAP_CONFIG || {};
+    if (!current.amapConfigUrl || window.AMap) return;
+
+    const controller = new AbortController();
+    const requestTimeout = window.setTimeout(() => controller.abort(), 2500);
+    try {
+      const response = await fetch(current.amapConfigUrl, {
+        mode: 'cors',
+        credentials: 'omit',
+        cache: 'no-store',
+        signal: controller.signal
+      });
+      if (!response.ok) return;
+      const runtime = await response.json();
+      if (!runtime.amapKey || !runtime.amapServiceHost) return;
+
+      window.TRIP_MAP_CONFIG = {...current,...runtime};
+      window._AMapSecurityConfig = {serviceHost:runtime.amapServiceHost};
+      await new Promise(resolve => {
+        const script = document.createElement('script');
+        const sdkTimeout = window.setTimeout(resolve,4500);
+        script.src = `https://webapi.amap.com/maps?v=2.0&key=${encodeURIComponent(runtime.amapKey)}`;
+        script.async = true;
+        script.onload = () => { window.clearTimeout(sdkTimeout); resolve(); };
+        script.onerror = () => { window.clearTimeout(sdkTimeout); resolve(); };
+        document.head.appendChild(script);
+      });
+    } catch (_) {
+      /* Leaflet remains the usable fallback when the runtime proxy is blocked. */
+    } finally {
+      window.clearTimeout(requestTimeout);
+    }
+  }
+
+  async function init() {
     Object.assign(els,{
       routeLibrary:document.getElementById('route-library'),
       planShell:document.getElementById('plan-shell'),
@@ -1263,6 +1298,7 @@
     migrateChecklist();
     bindEvents();
     if (!window.location.hash) history.replaceState(null,'','#routes');
+    await prepareAmapRuntime();
     render();
   }
 
