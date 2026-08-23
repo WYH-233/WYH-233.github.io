@@ -1,5 +1,4 @@
 const ALLOWED_ORIGIN = "https://wyh-233.github.io";
-const ALLOWED_REFERER_PREFIX = `${ALLOWED_ORIGIN}/xinjiang-trip-guide/`;
 const SERVICE_PREFIX = "/_AMapService";
 
 const CORS_HEADERS = {
@@ -15,7 +14,11 @@ function isAllowedSiteRequest(request) {
   if (origin) return origin === ALLOWED_ORIGIN;
 
   const referer = request.headers.get("Referer") || "";
-  return referer.startsWith(ALLOWED_REFERER_PREFIX);
+  try {
+    return new URL(referer).origin === ALLOWED_ORIGIN;
+  } catch (_) {
+    return false;
+  }
 }
 
 function jsonResponse(payload, status = 200, extraHeaders = {}) {
@@ -31,7 +34,11 @@ function jsonResponse(payload, status = 200, extraHeaders = {}) {
 }
 
 function corsHeadersFor(request) {
-  return request.headers.get("Origin") === ALLOWED_ORIGIN ? CORS_HEADERS : {};
+  if (request.headers.get("Origin") !== ALLOWED_ORIGIN) return {};
+  const headers = { ...CORS_HEADERS };
+  const requestedHeaders = request.headers.get("Access-Control-Request-Headers");
+  if (requestedHeaders) headers["Access-Control-Allow-Headers"] = requestedHeaders;
+  return headers;
 }
 
 function makeUpstreamUrl(requestUrl, jsCode) {
@@ -160,14 +167,14 @@ export default {
 
     if (url.pathname === SERVICE_PREFIX && request.method === "OPTIONS") {
       return isAllowedSiteRequest(request)
-        ? new Response(null, { status: 204, headers: CORS_HEADERS })
+        ? new Response(null, { status: 204, headers: corsHeadersFor(request) })
         : jsonResponse({ error: "forbidden" }, 403);
     }
 
     if (url.pathname.startsWith(`${SERVICE_PREFIX}/`)) {
       if (request.method === "OPTIONS") {
         return isAllowedSiteRequest(request)
-          ? new Response(null, { status: 204, headers: CORS_HEADERS })
+          ? new Response(null, { status: 204, headers: corsHeadersFor(request) })
           : jsonResponse({ error: "forbidden" }, 403);
       }
       return proxyAmap(request, env);
